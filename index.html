@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Secreta para mi niña</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  font-family:'Cormorant Garamond', serif;
+  background-color: #fce4ec;
+  overflow: hidden;
+}
+
+.notepad:hover{
+    transform:
+        rotate(0deg)
+        scale(1.01);
+}
+.estrella{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+    cursor:pointer;
+    opacity:0.95;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 15px white,
+        0 0 25px white;
+
+    transition:.3s;
+
+    animation: titilar 3s infinite;
+}
+
+@keyframes titilar{
+
+    0%{
+        opacity:0.3;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.3);
+    }
+
+    100%{
+        opacity:0.3;
+        transform:scale(1);
+    }
+
+}
+.notepad::after{
+
+content:"";
+
+position:absolute;
+
+right:0;
+
+top:0;
+
+width:70px;
+
+height:70px;
+
+background:linear-gradient(
+135deg,
+rgba(255,255,255,.1) 0%,
+rgba(220,220,220,.4) 100%
+);
+
+clip-path:polygon(
+100% 0,
+0 0,
+100% 100%
+);
+
+border-top-right-radius:18px;
+
+}
+.screen {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.active { display: flex; }
+
+.password-screen,
+.flowers-screen,
+.stars-screen {
+  flex-direction: column;
+}
+
+/* ---------- TECLADO ---------- */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.key {
+  background-color: #f8bbd0;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  padding: 15px;
+  cursor: pointer;
+}
+
+.input-display {
+  font-size: 24px;
+  margin-top: 20px;
+  letter-spacing: 8px;
+}
+
+/* ---------- CARTA ---------- */
+
+.notepad::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:18px;
+
+    background:
+
+    repeating-linear-gradient(
+
+        0deg,
+
+        transparent,
+
+        transparent 27px,
+
+        rgba(160,140,120,.05) 28px
+
+    );
+
+    pointer-events:none;
+
+}
+
+/* ---------- FLORES ---------- */
+.flor {
+  position: absolute;
+  font-size: 24px;
+  animation: flotar 3s linear forwards;
+}
+
+@keyframes flotar {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-150px); }
+}
+
+/* ---------- ESTRELLAS ---------- */
+.stars-screen {
+  background: radial-gradient(circle at top, #1b2735, #090a0f);
+  color: white;
+}
+
+.star {
+  position: absolute;
+  font-size: 10px;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+#promiseBox {
+  margin-top: 30px;
+  font-size: 1.3em;
+  max-width: 80%;
+}
+.fecha{
+
+    text-align:right;
+
+    color:#8d6e63;
+
+    font-style:italic;
+
+    margin-bottom:35px;
+
+}
+
+.notepad h2{
+
+    text-align:center;
+
+    font-size:38px;
+
+    margin-bottom:5px;
+
+    color:#c2185b;
+
+}
+
+.destinatario{
+
+    font-size:22px;
+
+    margin-bottom:30px;
+
+    font-style:italic;
+
+}
+.firma{
+
+text-align:right;
+
+margin-top:60px;
+
+font-size:24px;
+
+font-family:'Great Vibes',cursive;
+
+color:#ad1457;
+
+}
+@keyframes aparecerCarta{
+
+0%{
+
+opacity:0;
+
+transform:translateY(80px) scale(.8);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0) scale(1);
+
+}
+
+}
+#notepadScreen{
+
+background:
+
+radial-gradient(circle at top,#ffeef5,#ffd6e7,#f8bbd0);
+
+overflow:hidden;
+
+}
+.corazon{
+
+position:absolute;
+
+top:18px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:28px;
+
+color:#d81b60;
+
+animation:latido 2s infinite;
+
+}
+@keyframes latido{
+
+0%{
+transform:translateX(-50%) scale(1);
+}
+
+50%{
+transform:translateX(-50%) scale(1.15);
+}
+
+100%{
+transform:translateX(-50%) scale(1);
+}
+
+}
+
+.notepad{
+  position:relative;
+
+    transform:rotate(-1deg);
+
+    transition:.5s;
+
+    box-shadow:
+        0 35px 80px rgba(0,0,0,.28),
+        inset 0 0 40px rgba(255,255,255,.6);
+    position:relative;
+    width:min(700px,90vw);
+    max-height:85vh;
+    overflow-y:auto;
+
+    background:linear-gradient(
+        180deg,
+        #fffefb 0%,
+        #fff8ef 100%
+    );
+
+    border:1px solid rgba(180,160,120,.4);
+
+    border-radius:18px;
+
+    padding:60px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.35),
+        inset 0 0 35px rgba(255,245,220,.7);
+
+    font-family:'Georgia',serif;
+
+    color:#4b3b32;
+
+    line-height:1.9;
+
+    animation:aparecerCarta 1.2s ease;
+
+outline:1px solid rgba(180,160,120,.25);
+
+outline-offset:-12px;
+
+}
+.notepad p{
+
+font-size:21px;
+
+text-align:justify;
+
+text-indent:35px;
+
+margin-bottom:22px;
+
+}
+.linea{
+
+width:120px;
+
+height:2px;
+
+background:#d8a6b8;
+
+margin:25px auto;
+
+border-radius:50px;
+
+}
+#notepadScreen{
+
+position:relative;
+
+background:
+
+radial-gradient(circle at top,#ffeef5,#ffd6e7,#f7a9c4);
+
+}
+#notepadScreen::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+
+radial-gradient(circle at 20% 30%,rgba(255,255,255,.5),transparent 18%),
+
+radial-gradient(circle at 80% 20%,rgba(255,255,255,.4),transparent 20%),
+
+radial-gradient(circle at 50% 80%,rgba(255,255,255,.3),transparent 18%);
+
+animation:brillo 8s linear infinite;
+
+}
+@keyframes brillo{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+}
+@keyframes aparecerCarta{
+
+0%{
+
+opacity:0;
+
+transform:
+translateY(250px)
+rotate(-10deg)
+scale(.6);
+
+}
+
+60%{
+
+transform:
+translateY(-20px)
+rotate(2deg)
+scale(1.03);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+translateY(0)
+rotate(0)
+scale(1);
+
+}
+}
+.flor{
+    position:absolute;
+    width:80px;
+    height:140px;
+    pointer-events:none;
+
+    animation:
+        crecer .8s ease,
+        viento 4s ease-in-out infinite;
+}
+
+/* PETALOS */
+.stars-screen {
+    background: radial-gradient(circle at top, #1b2735, #090a0f);
+}
+.stars-screen{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+
+    linear-gradient(
+
+        to bottom,
+
+        #02030d 0%,
+
+        #071425 40%,
+
+        #102a43 75%,
+
+        #1d3557 100%
+
+    );
+
+}
+.nebulosa{
+
+position:absolute;
+
+width:700px;
+height:700px;
+
+left:-120px;
+top:-180px;
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(180,120,255,.25),
+
+transparent 70%
+
+);
+
+filter:blur(40px);
+
+animation:nebula 20s linear infinite;
+
+}
+@keyframes nebula{
+
+0%{
+
+transform:rotate(0deg);
+
+}
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+.petalo{
+
+    position:absolute;
+
+    width:24px;
+    height:36px;
+
+    background:linear-gradient(
+        #ffb7d5,
+        #ff77b5
+    );
+
+    border-radius:50% 50% 45% 45%;
+
+    left:28px;
+    top:18px;
+
+    transform-origin:50% 90%;
+
+    box-shadow:
+        0 0 10px rgba(255,120,180,.5);
+}
+
+.p1{ transform:rotate(0deg) translateY(-14px); }
+
+.p2{ transform:rotate(72deg) translateY(-14px); }
+
+.p3{ transform:rotate(144deg) translateY(-14px); }
+
+.p4{ transform:rotate(216deg) translateY(-14px); }
+
+.p5{ transform:rotate(288deg) translateY(-14px); }
+
+/* CENTRO */
+
+.centro{
+
+position:absolute;
+
+width:18px;
+height:18px;
+
+background:#ffd54f;
+
+border-radius:50%;
+
+left:31px;
+top:30px;
+
+box-shadow:
+0 0 15px gold;
+
+}
+
+/* TALLO */
+
+.tallo{
+
+position:absolute;
+
+width:5px;
+
+height:70px;
+
+background:linear-gradient(
+#65b54b,
+#2e7d32
+);
+
+left:38px;
+top:42px;
+
+border-radius:5px;
+
+}
+
+/* HOJAS */
+
+.hoja{
+
+position:absolute;
+
+width:20px;
+
+height:12px;
+
+background:#4caf50;
+
+border-radius:0 100%;
+
+}
+
+.hoja1{
+
+left:18px;
+top:75px;
+
+transform:rotate(-35deg);
+
+}
+
+.hoja2{
+
+left:42px;
+top:92px;
+
+transform:rotate(145deg);
+
+}
+@keyframes crecer{
+
+0%{
+
+transform:
+scale(0)
+translateY(40px);
+
+opacity:0;
+
+}
+
+70%{
+
+transform:
+scale(1.08)
+translateY(-5px);
+
+}
+
+100%{
+
+transform:
+scale(1)
+translateY(0);
+
+opacity:1;
+
+}
+
+}
+
+@keyframes viento{
+
+0%{
+
+transform:rotate(-2deg);
+
+}
+
+50%{
+
+transform:rotate(2deg);
+
+}
+
+100%{
+
+transform:rotate(-2deg);
+
+}
+
+}
+.vialactea{
+
+position:absolute;
+
+width:180%;
+
+height:220px;
+
+top:18%;
+
+left:-35%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.07),
+
+transparent
+
+);
+
+transform:
+
+rotate(-20deg);
+
+filter:blur(8px);
+
+}
+.estrellaGrande{
+
+width:4px;
+height:4px;
+
+background:white;
+
+box-shadow:
+
+0 0 15px white,
+
+0 0 35px white;
+
+}
+.montanas{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+height:180px;
+
+background:#050505;
+
+clip-path:polygon(
+
+0 100%,
+
+10% 55%,
+
+20% 80%,
+
+35% 35%,
+
+50% 90%,
+
+65% 40%,
+
+80% 75%,
+
+90% 45%,
+
+100% 100%
+
+);
+
+}
+.contador-promesas{
+
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:30px;
+
+    color:white;
+
+    font-size:22px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 0 20px rgba(255,255,255,.08);
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONTRASEÑA -->
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Coloca la contraseña</h2>
+  <h3>Pista: día que nos hicimos novios</h3>
+  <div class="input-display" id="inputDisplay">••••••••</div>
+
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<!-- CARTA -->
+<!-- CARTA -->
+<div id="notepadScreen" class="screen">
+
+    <div class="notepad">
+
+        <div class="corazon">❤</div>
+
+        <div class="fecha"> 03 de julio del 2026 </div>
+
+<div class="linea"></div>
+
+<h2>Para la dueña de mi corazón ❤️</h2>
+
+<p class="destinatario"> Mi querida Amarena... </p>
+
+<p> Si estás leyendo estas palabras, es porque necesitaba abrirte mi corazón de una forma en la que ninguna discusión pudiera interrumpirme. Sé que hemos pasado por un momento difícil y me duele pensar que mis acciones o mis palabras hayan podido lastimarte. Si pudiera regresar el tiempo para evitar que te sintieras mal, lo haría sin pensarlo. </p>
+
+<p> Quiero que nunca olvides algo: eres la persona más importante de mi vida. Desde que llegaste, mi mundo dejó de ser el mismo. Donde antes había días comunes, ahora hay recuerdos contigo; donde antes había silencio, ahora están tu risa, tu voz y la tranquilidad que solo tú sabes darme. </p>
+
+<p> Te amo de una manera que a veces ni las palabras alcanzan a explicar. Si algún día me preguntaran qué es lo más valioso que tengo, no respondería con un objeto ni con un lugar; respondería con tu nombre. Porque tú eres mi hogar, mi paz y la razón por la que quiero ser una mejor persona cada día. </p>
+
+<p> No quiero ser alguien que solo esté contigo en los momentos fáciles. Quiero ser quien te abrace cuando estés triste, quien celebre tus alegrías, quien escuche tus enojos, quien cuide de ti y quien siempre encuentre una forma de hacerte sonreír otra vez. </p>
+
+<p> También quiero que sepas que me hace feliz consentirte. Me gusta verte sonreír cuando cumplo uno de tus caprichos, cuando puedo sorprenderte con un detalle o simplemente hacerte sentir especial. No porque me lo pidas, sino porque verte feliz también es una forma de hacer feliz a mi propio corazón. </p>
+
+<p> La vida sin ti me parecería vacía. No porque no pudiera seguir adelante, sino porque ninguna otra persona ocuparía el lugar que tú has construido dentro de mí. Tú eres parte de mis pensamientos al despertar, de mis sueños al dormir y de todo lo bonito que imagino para el futuro. </p>
+
+<p> No soy perfecto y seguramente volveré a equivocarme alguna vez, pero hay una promesa que sí puedo hacerte: siempre lucharé por nosotros. Siempre intentaré comprenderte, escucharte, aprender de mis errores y demostrarte con hechos cuánto te amo. Porque perder una discusión nunca me importará tanto como perder una sonrisa tuya. </p>
+
+<p> Gracias por existir. Gracias por aparecer en mi vida y enseñarme que el amor también significa cuidar, comprender, pedir perdón cuando es necesario y elegir a la misma persona todos los días. Y si me preguntaras una y mil veces cuál es mi lugar favorito en el mundo, siempre respondería lo mismo: donde estés tú. </p>
+
+<div class="firma"> Con todo mi amor, hoy, mañana y siempre.
+
+<br><br>
+
+<b>Diego ❤️</b>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- FLORES -->
+<div id="flowersScreen" class="screen flowers-screen">
+  <h2>💐 Para ti, mi amor</h2>
+  <p>Mantén presionada la pantalla 💖</p>
+  <p>Aunque la distancia exista, mi amor por ti no conoce límites. Te amo hoy y siempre ❤️</p>
+  <div id="flowerMessage"></div>
+</div>
+
+
+<!-- ESTRELLAS -->
+ <div class="nebulosa"></div>
+<div id="starsScreen" class="screen stars-screen">
+    <div class="contador-promesas">
+    ⭐ Promesas descubiertas:
+    <span id="contadorPromesas">0</span> / 143
+</div>
+
+<div id="promiseBox"></div>
+
+  <h2>🌙 Promesas bajo las estrellas</h2>
+  <p>Toca la pantalla ✨</p>
+
+</div>
+
+<script>
+
+/* CONTRASEÑAS */
+const passwordCarta = '02072026';
+const passwordFlores = '03072026';
+const passwordEstrellas = '04082026';
+
+/* VARIABLES */
+let input = '';
+let presionando = false;
+let index = 0;
+let promesaIndex = 0;
+let promesasRestantes = [];
+let promesasDescubiertas = 0;
+
+/* MENSAJE FLORES */
+const textoFlores =
+"Aunque la distancia exista, mi amor por ti no conoce límites. Te amo hoy y siempre ❤️(intenta con nuestro aniversario)";
+
+/* FLORES */
+function crearFlor(x,y){
+
+const flor=document.createElement("div");
+
+flor.className="flor";
+
+flor.style.left=x-40+"px";
+flor.style.top=y-110+"px";
+
+flor.innerHTML=`
+<div class="petalo p1"></div>
+<div class="petalo p2"></div>
+<div class="petalo p3"></div>
+<div class="petalo p4"></div>
+<div class="petalo p5"></div>
+
+<div class="centro"></div>
+
+<div class="tallo"></div>
+
+<div class="hoja hoja1"></div>
+<div class="hoja hoja2"></div>
+`;
+
+document.body.appendChild(flor);
+
+setTimeout(()=>flor.remove(),12000);
+
+}
+
+/* PROMESAS (VERSIÓN EXTENDIDA 💙) */
+const promesas = [
+  "Prometo recordarte todos los días lo mucho que te amo. ❤️",
+"Prometo elegirte una y otra vez, incluso cuando la vida sea difícil. 🌹",
+"Prometo que mi corazón siempre tendrá un lugar que solo te pertenece. 💖",
+"Prometo hacerte sentir amada incluso en los días en que dudes de ti misma. 🌸",
+"Prometo que nunca dejaré de enamorarme de tu forma de ser. ✨",
+"Prometo cuidar nuestro amor como el tesoro más valioso que tengo. 💎",
+"Prometo mirar tus ojos con la misma ilusión del primer día. 🌺",
+"Prometo buscar siempre una razón para hacerte sonreír. 😊",
+"Prometo abrazarte tan fuerte que olvides cualquier tristeza. 🤍",
+"Prometo que cada 'te amo' que salga de mí será completamente sincero. ❤️",
+"Prometo estar orgulloso de tenerte en mi vida todos los días. 🌷",
+"Prometo valorar cada momento que el destino me permita vivir contigo. 🌙",
+"Prometo hacer que nunca dudes del lugar tan importante que ocupas en mi corazón. 💕",
+"Prometo que mi amor por ti crecerá con cada nuevo amanecer. ☀️",
+"Prometo cuidar tus sentimientos como si fueran los míos. 🌸",
+"Prometo seguir conquistándote aunque ya tenga tu corazón. 💘",
+"Prometo que siempre encontrarás en mí un refugio seguro. 🫂",
+"Prometo hacer que cada recuerdo contigo sea más bonito que el anterior. 📖",
+"Prometo agradecer todos los días por haberte conocido. 🌹",
+"Prometo nunca dejar de admirar la maravillosa persona que eres. ✨",
+"Prometo intentar ser cada día un hombre del que puedas sentirte orgullosa. 🤍",
+"Prometo que incluso en silencio seguiré amándote con todo mi corazón. 💖",
+"Prometo que siempre tendrás un lugar entre mis brazos cuando lo necesites. 🫶",
+"Prometo demostrarte con hechos todo lo que mis palabras intentan decir. ❤️",
+"Prometo que mientras mi corazón siga latiendo, siempre latirá un poquito más fuerte por ti. 🌹",
+"Prometo cuidar de tu corazón como si fuera el tesoro más valioso del mundo. 🤍",
+"Prometo secar tus lágrimas antes de que una sola caiga por tu mejilla. 🌸",
+"Prometo escucharte siempre, incluso cuando no encuentres las palabras para expresar lo que sientes. 🫂",
+"Prometo abrazarte tan fuerte que sientas que ningún problema puede alcanzarte. ❤️",
+"Prometo ser tu refugio cuando el mundo parezca demasiado pesado. 🌙",
+"Prometo sostener tu mano cada vez que sientas miedo. 🤝",
+"Prometo cuidar de ti incluso cuando me digas que no hace falta. 💕",
+"Prometo preguntarte siempre cómo estás y preocuparme de verdad por tu respuesta. 🌷",
+"Prometo hacer todo lo posible para que nunca te sientas sola. ✨",
+"Prometo respetar tus tiempos, tus sueños y cada parte de quien eres. 🌹",
+"Prometo proteger tus sonrisas como el regalo más hermoso que la vida me dio. 😊",
+"Prometo darte mi hombro cuando necesites llorar y mi abrazo cuando necesites paz. 🤍",
+"Prometo celebrar tus alegrías como si fueran completamente mías. 🎉",
+"Prometo estar a tu lado en los días buenos, pero sobre todo en los difíciles. ❤️",
+"Prometo cuidar cada pequeño detalle que te haga sentir especial. 🌸",
+"Prometo aprender de mis errores para no lastimar el corazón que tanto amo. 💖",
+"Prometo hacerte sentir segura de lo mucho que significas para mí. 🫶",
+"Prometo darte siempre razones para confiar en mi amor. 🌺",
+"Prometo cuidar de nosotros con paciencia, respeto y mucho cariño. ✨",
+"Prometo nunca dejar de demostrarte que eres la persona más importante de mi vida. ❤️",
+"Prometo buscar siempre una excusa para sacarte una sonrisa. 😊",
+"Prometo consentirte todo lo que esté a mi alcance. 💖",
+"Prometo sorprenderte cuando menos lo esperes. 🎁",
+"Prometo celebrar contigo hasta las victorias más pequeñas. 🌸",
+"Prometo escuchar cada uno de tus caprichos con una sonrisa. 🤍",
+"Prometo intentar cumplir esos pequeños deseos que alegran tu corazón. ✨",
+"Prometo hacerte sentir especial incluso en un día cualquiera. 🌷",
+"Prometo llenarte de abrazos cada vez que los necesites. 🫂",
+"Prometo decirte lo hermosa que eres, incluso cuando tú no lo creas. 🌹",
+"Prometo recordar las pequeñas cosas que te hacen feliz. 💕",
+"Prometo convertir los días comunes en recuerdos inolvidables. 🌙",
+"Prometo reír contigo hasta que nos duela el estómago. 😂",
+"Prometo cuidar cada detalle para verte sonreír. ❤️",
+"Prometo ser cómplice de tus locuras y de tus sueños. 🌟",
+"Prometo apoyarte en todo aquello que te haga feliz. 🌸",
+"Prometo hacerte sentir la persona más importante del mundo. 👑",
+"Prometo dedicarte tiempo, porque eres mi prioridad. ⏳",
+"Prometo nunca cansarme de conquistarte. 💘",
+"Prometo enamorarte una y otra vez con pequeños detalles. 🥰",
+"Prometo que mientras esté conmigo, siempre tendrás un motivo para sonreír. ❤️",
+"Prometo imaginar siempre un futuro en el que tú estés a mi lado. 🌅",
+"Prometo caminar contigo sin importar lo largo que sea el camino. 🚶‍♂️❤️🚶‍♀️",
+"Prometo celebrar cada aniversario como si fuera el primero. 🎉",
+"Prometo tomar tu mano en cada nueva etapa de nuestra vida. 🤝",
+"Prometo apoyarte para que alcances cada uno de tus sueños. 🌠",
+"Prometo creer en ti incluso cuando tú misma dudes de tus fuerzas. 💖",
+"Prometo ser tu compañero en cada aventura que la vida nos regale. 🌍",
+"Prometo construir contigo recuerdos que duren para siempre. 📸",
+"Prometo encontrar siempre un motivo para seguir soñando contigo. ✨",
+"Prometo disfrutar contigo de los pequeños momentos, porque ahí vive la verdadera felicidad. 🌸",
+"Prometo mirar cada atardecer deseando que estés a mi lado. 🌇",
+"Prometo viajar contigo, aunque el destino más bonito siempre seas tú. ✈️❤️",
+"Prometo que cada Navidad, cumpleaños y fecha especial será aún más hermosa contigo. 🎄",
+"Prometo aprender cosas nuevas para compartirlas contigo. 📚",
+"Prometo celebrar tus éxitos como si fueran los míos. 🏆",
+"Prometo levantarte cuando tropieces y dejar que me levantes cuando sea yo quien caiga. 🤍",
+"Prometo seguir tomándote de la mano incluso cuando tengamos el cabello lleno de canas. 👵👴❤️",
+"Prometo cuidar el hogar que algún día podamos construir juntos. 🏡",
+"Prometo nunca dejar de hacer planes contigo, por pequeños que sean. 🌙",
+"Prometo que mi lugar favorito siempre será cualquier sitio donde estés tú. 💕",
+"Prometo hacer de cada día contigo un recuerdo que valga la pena guardar. 🏡",
+"Prometo despertarme agradeciendo que existas. ☀️",
+"Prometo darte los buenos días con el mismo amor con el que te daré las buenas noches. 🌙",
+"Prometo cocinar contigo, aunque terminemos haciendo un desastre en la cocina. 🍳❤️",
+"Prometo reírme contigo incluso de las cosas más simples. 😂",
+"Prometo abrazarte por la espalda cuando menos lo esperes. 🤍",
+"Prometo buscar siempre tu mano entre la multitud. 🤝",
+"Prometo hacer que nuestro hogar esté lleno de paz, amor y muchas risas. 🏡",
+"Prometo bailar contigo aunque no haya música. 🎶",
+"Prometo besarte como si cada beso fuera el primero. 💋",
+"Prometo convertir los días grises en días llenos de color para ti. 🌈",
+"Prometo sentarme contigo a ver el atardecer sin necesidad de decir una sola palabra. 🌅",
+"Prometo prepararte tu comida favorita siempre que pueda. 🍰",
+"Prometo celebrar cada pequeño logro que alcances. 🎉",
+"Prometo apoyarte en cada decisión importante de tu vida. 🌸",
+"Prometo cuidar cada detalle para que nunca dejes de sentirte amada. 💖",
+"Prometo seguir aprendiendo cómo hacerte feliz incluso después de muchos años. ❤️",
+"Prometo que nunca dejaré que la rutina apague la magia de nuestro amor. ✨",
+"Prometo construir un millón de recuerdos que nos hagan sonreír cuando los recordemos. 📸",
+"Prometo que, pase el tiempo que pase, seguiré eligiéndote como el amor de mi vida. 💍",
+"Prometo que siempre habrá un lugar en mi corazón que llevará tu nombre. ❤️",
+"Prometo seguir escribiendo nuestra historia mientras la vida me lo permita. 📖",
+"Prometo que mi primer pensamiento bonito del día muchas veces serás tú. ☀️",
+"Prometo mirar la luna y preguntarme si tú también la estás mirando. 🌙",
+"Prometo enamorarme de ti una y otra vez, todos los días. 💖",
+"Prometo cuidar cada 'te amo' para que nunca pierda su significado. 💌",
+"Prometo hacerte sentir la mujer más especial del universo. ✨",
+"Prometo nunca dejar de decirte lo hermosa que eres, por dentro y por fuera. 🌹",
+"Prometo que incluso el silencio será bonito si lo comparto contigo. 🤍",
+"Prometo tomar tu mano siempre que la vida intente ponernos a prueba. 🤝",
+"Prometo besarte la frente cuando necesites sentirte protegida. 😘",
+"Prometo abrazarte como si quisiera detener el tiempo. 🫂",
+"Prometo convertir cada 'te extraño' en un futuro 'ya estoy contigo'. 💕",
+"Prometo hacerte sentir querida incluso en los días en que no puedas querer ni un poquito de ti misma. 🌸",
+"Prometo que jamás dejaré de luchar por nosotros. ❤️",
+"Prometo seguir descubriendo nuevas razones para amarte cada día. 🌺",
+"Prometo que, aunque el tiempo cambie muchas cosas, nunca cambiará lo que siento por ti. ⏳",
+"Prometo demostrarte con acciones todo aquello que mi corazón siente por ti. 💖",
+"Prometo seguir soñando contigo incluso cuando esté despierto. 🌠",
+"Prometo que, mientras exista una estrella en el cielo, existirá una razón más para seguir amándote. ⭐❤️",
+"Prometo que nunca dejaré de luchar por hacerte feliz. ❤️",
+"Prometo hacer que cada día a mi lado sea una razón más para sonreír. 🌸",
+"Prometo estar contigo en cada victoria y en cada derrota. 🤍",
+"Prometo sostener tu mano incluso cuando el camino sea difícil. 🤝",
+"Prometo que mi amor por ti nunca dependerá de las circunstancias. 💖",
+"Prometo seguir conquistándote incluso cuando pasen los años. 🌹",
+"Prometo ser el primero en celebrar tus logros y el primero en levantarte cuando caigas. ✨",
+"Prometo hacerte sentir orgullosa de tenerme a tu lado. 💕",
+"Prometo nunca dejar de agradecerle a la vida por haberte puesto en mi camino. 🌙",
+"Prometo convertir cada 'te extraño' en un abrazo cuando vuelva a verte. 🫂",
+"Prometo que siempre tendrás un lugar seguro en mis brazos. ❤️",
+"Prometo mirarte con el mismo brillo en los ojos dentro de diez, veinte o cincuenta años. 🌟",
+"Prometo que jamás permitiré que pase un solo día sin recordarte cuánto te amo. 💌",
+"Prometo hacer hasta lo imposible por proteger el amor que estamos construyendo. 🏡",
+"Prometo que, si alguna vez dudas de ti, estaré ahí para recordarte lo maravillosa que eres. 🌺",
+"Prometo elegirte hoy, mañana y todos los días que la vida me regale. 💍",
+"Prometo que, cuando el mundo parezca demasiado grande, siempre encontrarás en mí tu hogar. 🤍",
+];
+
+/* FUNCIONES */
+function enterDigit(digit) {
+  if (input.length < 8) input += digit;
+  document.getElementById("inputDisplay").textContent = input.padEnd(8,"•");
+
+  if (input.length === 8) {
+    if (input === passwordCarta) cambiarPantalla("notepadScreen");
+    else if (input === passwordFlores) cambiarPantalla("flowersScreen");
+    else if (input === passwordEstrellas) {
+        mezclarPromesas();
+
+promesasDescubiertas=0;
+
+document.getElementById("contadorPromesas").textContent=0;
+      cambiarPantalla("starsScreen");
+      crearEstrellas();
+      
+      document.getElementById("promiseBox").textContent = "";
+    } else {
+      alert("Contraseña incorrecta 💔");
+      resetInput();
+    }
+  }
+}
+function mezclarPromesas(){
+
+    promesasRestantes=[...promesas];
+
+    for(let i=promesasRestantes.length-1;i>0;i--){
+
+        const j=Math.floor(Math.random()*(i+1));
+
+        [promesasRestantes[i],promesasRestantes[j]]=
+        [promesasRestantes[j],promesasRestantes[i]];
+
+    }
+}
+function cambiarPantalla(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  if (id === "flowersScreen") {
+    index = 0;
+    document.getElementById("flowerMessage").textContent = "";
+  }
+}
+
+function resetInput() {
+  input = '';
+  document.getElementById("inputDisplay").textContent = "••••••••";
+}
+
+/* FLORES */
+setInterval(()=>{
+
+    if(
+        presionando &&
+        document.getElementById("flowersScreen").classList.contains("active")
+    ){
+
+        crearFlor(
+            Math.random()*window.innerWidth,
+            window.innerHeight-30
+        );
+
+    }
+
+},250);
+/* ESTRELLAS */
+function crearEstrellas() {
+  document.querySelectorAll(".star").forEach(e=>e.remove());
+  for (let i=0;i<60;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.textContent="✦";
+    star.style.left=Math.random()*window.innerWidth+"px";
+    star.style.top=Math.random()*window.innerHeight+"px";
+    star.style.fontSize=Math.random()*10+6+"px";
+    document.body.appendChild(star);
+  }
+}
+
+document.addEventListener("click",()=>{
+
+    if(
+        document.getElementById("starsScreen").classList.contains("active")
+    ){
+
+        if(promesasRestantes.length>0){
+
+            const promesa=promesasRestantes.pop();
+
+            document.getElementById("promiseBox").textContent=promesa;
+
+            promesasDescubiertas++;
+
+            document.getElementById("contadorPromesas").textContent=
+            promesasDescubiertas;
+
+        }
+
+        else{
+
+            document.getElementById("promiseBox").innerHTML=`
+            🌟
+            <br><br>
+            Has descubierto todas mis promesas.
+            <br><br>
+            Pero aún queda una...
+            <br><br>
+            Y aquí está mi última promesa... La número 143. Prometo que mientras mi corazón siga latiendo, siempre habrá un 'te amo' esperándote. Porque tú no eres solo el amor de mi vida; eres mi lugar favorito, mi paz, mi felicidad y la persona con la que quiero escribir cada capítulo que aún le queda a mi historia. Si algún día olvidas cuánto te amo, vuelve a mirar este cielo: cada estrella guarda una promesa, pero la más importante nunca necesitó escribirse... porque vive en mi corazón. Te elijo hoy, mañana y siempre. Te amo infinitamente, Amarena. ❤️✨
+            `;
+
+        }
+
+    }
+
+});
+
+document.addEventListener("mousedown",()=>presionando=true);
+document.addEventListener("mouseup",()=>presionando=false);
+document.addEventListener("touchstart",()=>presionando=true);
+document.addEventListener("touchend",()=>presionando=false);
+</script>
+
+</body>
+</html>
